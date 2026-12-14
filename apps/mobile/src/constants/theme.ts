@@ -7,20 +7,30 @@ import '@/global.css';
 
 import { Platform } from 'react-native';
 
+// Vela palette: warm cream and espresso with a muted gold accent.
+// Vela palette: warm cream and espresso with a muted gold accent.
 export const Colors = {
   light: {
-    text: '#000000',
-    background: '#ffffff',
-    backgroundElement: '#F0F0F3',
-    backgroundSelected: '#E0E1E6',
-    textSecondary: '#60646C',
+    text: '#1A1714',
+    background: '#FBF8F4',
+    backgroundElement: '#F1ECE5',
+    backgroundSelected: '#E6DED3',
+    textSecondary: '#6E655C',
+    accent: '#8C6A3A',
+    accentText: '#FFFFFF',
+    border: '#E4DCD2',
+    danger: '#B3261E',
   },
   dark: {
-    text: '#ffffff',
-    background: '#000000',
-    backgroundElement: '#212225',
-    backgroundSelected: '#2E3135',
-    textSecondary: '#B0B4BA',
+    text: '#F5EFE8',
+    background: '#121110',
+    backgroundElement: '#1E1C1A',
+    backgroundSelected: '#2A2724',
+    textSecondary: '#B5ADA3',
+    accent: '#C9A46A',
+    accentText: '#121110',
+    border: '#2E2A26',
+    danger: '#F2B8B5',
   },
 } as const;
 

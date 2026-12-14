@@ -38,7 +38,8 @@ Each feature owns its tables, its folder in the app and its functions. These are
 
 - Clients pay providers directly. Each provider has their own Stripe account, connected to Vela through Stripe Connect. Deposits are direct charges on the provider's account.
 - Deposit is 20% of the booking total by default (configurable).
-- Stripe bills each provider for their own payment fees, so Vela pays no Connect platform fees.
+- Provider Stripe accounts are created with `fees.payer = account`, so Stripe bills each provider for their own payment fees and Vela pays no Connect platform fees.
+- An unpaid booking holds its slot for 15 minutes. The webhook confirms it when the deposit lands, and refunds automatically if the slot is gone.
 - Suite rent is paid by providers to the salon's own Stripe account (sprint 2).
 
 ## Smart features

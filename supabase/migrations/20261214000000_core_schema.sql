@@ -246,6 +246,8 @@ create policy "admin manages package services" on public.package_services for al
 
 -- Profiles: you see and edit your own. Role cannot be changed by users (see column grants below).
 create policy "own profile" on public.profiles for select using (id = auth.uid() or public.is_admin());
+create policy "providers see their clients" on public.profiles for select
+  using (exists (select 1 from public.appointments a where a.client_id = profiles.id and a.provider_id = auth.uid()));
 create policy "edit own profile" on public.profiles for update using (id = auth.uid()) with check (id = auth.uid());
 create policy "admin edits profiles" on public.profiles for update using (public.is_admin());
 

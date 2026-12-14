@@ -13,13 +13,8 @@ Vela is a mobile app for suite-based beauty salons, where every provider runs an
 | `packages/` | Shared TypeScript code, such as types generated from the database |
 | `docs/` | Architecture notes and decision records |
 
-## Run the mobile app
+## Get started
 
-```bash
-npm install
-npm run mobile
-```
-
-Scan the QR code with the Expo Go app on your phone.
+Follow [docs/SETUP.md](docs/SETUP.md) to create the free Supabase project, connect Stripe in test mode and run the app on your phone.
 
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how the pieces fit together.

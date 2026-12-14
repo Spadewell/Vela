@@ -85,3 +85,15 @@ select count(*) as services from services;
 select create_appointment('60000000-0000-0000-0000-000000000001', now() + interval '2 days', array['30000000-0000-0000-0000-000000000002']::uuid[]);
 \set ON_ERROR_STOP on
 rollback;
+
+\echo '--- an artist sees names of clients who booked them (Ava too, from the earlier cancelled booking)'
+begin;
+set local role authenticated;
+set local request.jwt.claim.sub = '70000000-0000-0000-0000-000000000001';
+select id as appt2 from create_appointment('60000000-0000-0000-0000-000000000003',
+  (:'tue'::date + time '13:00') at time zone 'America/New_York', array['30000000-0000-0000-0000-000000000007']::uuid[]) \gset
+set local request.jwt.claim.sub = '60000000-0000-0000-0000-000000000003';
+select full_name as mia_sees from profiles where id = '70000000-0000-0000-0000-000000000001';
+set local request.jwt.claim.sub = '60000000-0000-0000-0000-000000000001';
+select count(*) as ava_sees_clients from profiles where id = '70000000-0000-0000-0000-000000000001';
+rollback;
