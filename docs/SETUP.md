@@ -6,12 +6,15 @@ You need Node 20+ and a phone with the **Expo Go** app.
 ## 1. Supabase (database, login, server functions)
 
 1. Create a free project at [supabase.com](https://supabase.com). Pick the US East region (closest to the salon).
-2. In this repo, link the CLI to it and push the schema:
+2. In this repo, on the `sprint-1` branch, link the CLI to it and push the schema:
    ```bash
+   git checkout sprint-1
    npx supabase login
    npx supabase link --project-ref <your-project-ref>
    npx supabase db push
+   npx supabase migration list   # both migrations should show under Local and Remote
    ```
+   Don't create tables by hand in the dashboard first; the migrations create everything.
 3. Load the demo menu: open **SQL Editor** in the Supabase dashboard, paste `supabase/seed.sql`, and run it.
    The three demo artists can't sign in; they're there so the app has something to show.
 4. Copy **Project URL** and the **anon public key** from **Project Settings → API**.
